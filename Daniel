@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# CONFIGURACIÓN
+GITHUB_USER="TU_USUARIO"       # tu usuario de GitHub
+REPO_NAME="flight-deals-app"    # el repo vacío
+PROJECT_PATH="/ruta/flight-deals-app"  # ruta donde está tu proyecto
+WRAPPER_ZIP_URL="https://drive.google.com/uc?export=download&id=1u1t9e3gX5Zy8d9Z8J7Z6Z6Z6Z6Z6Z6Z6"
+
+cd "$PROJECT_PATH" || { echo "No se encontró el proyecto"; exit 1; }
+
+echo "Descargando wrapper Capacitor + workflow..."
+wget -O wrapper.zip "$WRAPPER_ZIP_URL"
+unzip -o wrapper.zip -d ./flight-deals-android-apk-wrapper
+rm wrapper.zip
+
+echo "Inicializando Git y subiendo todo al repo..."
+git init
+git add .
+git commit -m "Subir proyecto completo + wrapper"
+git remote add origin "https://github.com/$GITHUB_USER/$REPO_NAME.git"
+git branch -M main
+git push -u origin main
+
+echo "✅ Listo! Ahora entrá a GitHub Actions y descargá el APK desde Artifacts."
